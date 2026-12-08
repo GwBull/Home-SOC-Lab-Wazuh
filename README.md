@@ -1,6 +1,6 @@
-# 🛡️ Home SOC Lab — Wazuh (Linux Detection Engineering)
+# 🛡️ Home SOC Lab — Wazuh (Linux Endpoint Monitoring)
 
-**👤 By Your Name** · [GitHub](https://github.com/GwBull)
+**👤 By: George Bull ** · [GitHub](https://github.com/GwBull)
 
 A home-built Security Operations Center (SOC) lab for hands-on detection
 engineering, log analysis, and threat hunting. Built on Wazuh with a Linux
