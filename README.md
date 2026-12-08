@@ -32,9 +32,9 @@ so attack traffic never touches the physical host or the internet.
 
 | Host          | Role                             | IP              |
 |---------------|----------------------------------|-----------------|
-| 🖥️ Ubuntu Server | Wazuh Manager + Dashboard     | 192.168.56.104  |
+| 🖥️ Ubuntu Server | Wazuh Manager + Dashboard     | 10.0.0.170 |
 | 💀 Kali Linux    | Attacker (attack simulation)  | 192.168.56.105  |
-| 🎯 Ubuntu        | Target endpoint (auditd + agent) | 192.168.56.106 |
+| 🎯 Ubuntu        | Target endpoint (auditd + agent) | 10.0.0.134 |
 
 ## 🧩 Components
 
