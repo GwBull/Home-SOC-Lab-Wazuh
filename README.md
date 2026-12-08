@@ -1,4 +1,5 @@
 # Home SOC Lab — Wazuh (Linux Detection Engineering)
+By: George Bull 
 
 A home-built Security Operations Center (SOC) lab for hands-on detection
 engineering, log analysis, and threat hunting. Built on Wazuh with a Linux
