@@ -1,29 +1,30 @@
-# Home SOC Lab — Wazuh (Linux Detection Engineering)
-By: George Bull 
+# 🛡️ Home SOC Lab — Wazuh (Linux Detection Engineering)
+
+**👤 By Your Name** · [GitHub](https://github.com/GwBull)
 
 A home-built Security Operations Center (SOC) lab for hands-on detection
 engineering, log analysis, and threat hunting. Built on Wazuh with a Linux
-endpoint, auditd telemetry, and detections mapped to MITRE ATT&CK.
+endpoint, auditd telemetry, and detections mapped to MITRE ATT&CK. 🐧🔍
 
-## Overview
+## 📋 Overview
 
 This lab simulates an attack against a monitored Linux endpoint and detects
 each stage in Wazuh. It covers the full chain: initial access via SSH brute
 force, successful compromise, host reconnaissance, persistence, and defense
 evasion through log tampering.
 
-## Architecture
+## 🗺️ Architecture
 
 All VMs run on an isolated VirtualBox Host-Only network (192.168.56.0/24),
 so attack traffic never touches the physical host or the internet.
 
-| Host          | Role                          | IP              |
-|---------------|-------------------------------|-----------------|
-| Ubuntu Server | Wazuh Manager + Dashboard     | 192.168.56.104  |
-| Kali Linux    | Attacker (attack simulation)  | 192.168.56.105  |
-| Ubuntu        | Target endpoint (auditd + agent) | 192.168.56.106 |
+| Host          | Role                             | IP              |
+|---------------|----------------------------------|-----------------|
+| 🖥️ Ubuntu Server | Wazuh Manager + Dashboard     | 192.168.56.104  |
+| 💀 Kali Linux    | Attacker (attack simulation)  | 192.168.56.105  |
+| 🎯 Ubuntu        | Target endpoint (auditd + agent) | 192.168.56.106 |
 
-## Components
+## 🧩 Components
 
 - **Wazuh** — SIEM, log collection, and detection
 - **auditd** — Linux endpoint telemetry (process execution, file changes)
@@ -32,23 +33,23 @@ so attack traffic never touches the physical host or the internet.
 - **MITRE ATT&CK** — detection mapping
 - **VirtualBox** — virtualization
 
-## Attack Chain & Detections
+## ⚔️ Attack Chain & Detections
 
 | # | Technique            | Attacker Action                     | Log Source         | MITRE      |
 |---|----------------------|-------------------------------------|--------------------|------------|
-| 1 | SSH brute force      | Repeated failed logins              | /var/log/auth.log  | T1110      |
-| 2 | Valid account access | Successful SSH login                | /var/log/auth.log  | T1021.004  |
-| 3 | Command execution    | Suspicious shell commands           | auditd (execve)    | T1059.004  |
-| 4 | Account discovery    | `cat /etc/passwd`, `id`, `getent`   | auditd             | T1087      |
-| 5 | Persistence          | Malicious cron job / systemd timer  | auditd             | T1053.003  |
-| 6 | Defense evasion      | Clearing / tampering with logs      | auditd             | T1070.002  |
+| 1 | 🔨 SSH brute force   | Repeated failed logins              | /var/log/auth.log  | T1110      |
+| 2 | 🔑 Valid account     | Successful SSH login                | /var/log/auth.log  | T1021.004  |
+| 3 | 🐚 Command execution | Suspicious shell commands           | auditd (execve)    | T1059.004  |
+| 4 | 🕵️ Account discovery | `cat /etc/passwd`, `id`, `getent`   | auditd             | T1087      |
+| 5 | 📌 Persistence       | Malicious cron job / systemd timer  | auditd             | T1053.003  |
+| 6 | 🧹 Defense evasion   | Clearing / tampering with logs      | auditd             | T1070.002  |
 
-## Correlation
+## 🔗 Correlation
 
 Alerts are correlated by source IP, target user, timestamps, and process
 relationships to reconstruct the full intrusion as a single incident.
 
-## Incident Response Steps
+## 🚨 Incident Response Steps
 
 1. Validate the suspicious SSH session and source IP.
 2. Terminate the active session and lock the compromised account.
@@ -56,7 +57,7 @@ relationships to reconstruct the full intrusion as a single incident.
 4. Inspect and remove attacker-created cron jobs / timers.
 5. Preserve logs and relevant artifacts as evidence.
 
-## Status
+## 🏗️ Status
 
 Work in progress — detections being built and documented stage by stage.
 See `Reports/` for incident write-ups.
