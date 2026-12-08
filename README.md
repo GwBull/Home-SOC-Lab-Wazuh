@@ -17,6 +17,14 @@ evasion through log tampering.
 
 A public-facing Ubuntu server (192.168.56.106) runs an internal tool and has SSH exposed. It's supposed to be locked down, but a service account, labuser, was left with a weak password during a rushed deployment last quarter. Nobody circled back to fix it
 
+## 📋 Hardware Used 
+| Host          | Hardware                            
+|---------------|----------------------------------|
+| 🖥️ Ubuntu Server |Raspberry PI 16gb running Ubuntu server 26.04.1| 
+| 💀 Kali Linux    | Virtual Box VM 4 cores/8gb DDR5 Ram  |
+| 🎯 Ubuntu        | Raspberry PI 5 4gb Running Ubuntu Desktop 26.04.1| 
+
+
 ## 🗺️ Architecture
 
 All VMs run on an isolated VirtualBox Host-Only network (192.168.56.0/24),
