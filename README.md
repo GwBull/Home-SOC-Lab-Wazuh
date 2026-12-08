@@ -13,6 +13,10 @@ each stage in Wazuh. It covers the full chain: initial access via SSH brute
 force, successful compromise, host reconnaissance, persistence, and defense
 evasion through log tampering.
 
+## 📋 Scenario Example 
+
+A public-facing Ubuntu server (192.168.56.106) runs an internal tool and has SSH exposed. It's supposed to be locked down, but a service account, labuser, was left with a weak password during a rushed deployment last quarter. Nobody circled back to fix it
+
 ## 🗺️ Architecture
 
 All VMs run on an isolated VirtualBox Host-Only network (192.168.56.0/24),
