@@ -268,13 +268,11 @@ The project demonstrates the ability to collect endpoint telemetry, investigate 
 
 **Status:** ✅ Completed
 
-**Environment:** Windows 11 + Kali Linux + Wazuh + Sysmon
+**Environment:** Ubuntu + Kali Linux + Wazuh + Sysmon
 
 **Focus:** Windows Threat Detection & Incident Response
 
 **Project Type:** Home SOC / Blue Team Laboratory
 
-## 👤 Author
 
-**@Shubrajit Dey - Zep11**   - SOC Aspirant 
 
