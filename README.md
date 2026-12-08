@@ -33,7 +33,7 @@ so attack traffic never touches the physical host or the internet.
 | Host          | Role                             | IP              |
 |---------------|----------------------------------|-----------------|
 | 🖥️ Ubuntu Server | Wazuh Manager + Dashboard     | 10.0.0.170 |
-| 💀 Kali Linux    | Attacker (attack simulation)  | 192.168.56.105  |
+| 💀 Kali Linux    | Attacker (attack simulation)  | 10.0.0.200  |
 | 🎯 Ubuntu        | Target endpoint (auditd + agent) | 10.0.0.134 |
 
 ## 🧩 Components
