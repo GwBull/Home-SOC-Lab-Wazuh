@@ -1,0 +1,69 @@
+{
+  "_index": "wazuh-alerts-4.x-2026.12.09",
+  "_id": "dvZRWKIBvLRM-_y0tV1u",
+  "_score": null,
+  "_source": {
+    "predecoder": {
+      "hostname": "georgebullpi",
+      "program_name": "crontab",
+      "timestamp": "Dec 09 01:01:07"
+    },
+    "input": {
+      "type": "log"
+    },
+    "agent": {
+      "ip": "10.0.0.133",
+      "name": "Rasberypi14gbDashboardDisplay",
+      "id": "002"
+    },
+    "manager": {
+      "name": "georgebullpi2"
+    },
+    "rule": {
+      "firedtimes": 1,
+      "mail": false,
+      "level": 5,
+      "pci_dss": [
+        "10.2.7",
+        "10.6.1"
+      ],
+      "hipaa": [
+        "164.312.b"
+      ],
+      "tsc": [
+        "CC6.8",
+        "CC7.2",
+        "CC7.3"
+      ],
+      "description": "Crontab entry changed.",
+      "groups": [
+        "syslog",
+        "cron"
+      ],
+      "id": "2832",
+      "nist_800_53": [
+        "AU.14",
+        "AU.6"
+      ],
+      "gpg13": [
+        "4.13"
+      ],
+      "gdpr": [
+        "IV_35.7.d"
+      ]
+    },
+    "location": "journald",
+    "decoder": {},
+    "id": "1796778068.1026937",
+    "full_log": "Dec 09 01:01:07 georgebullpi crontab[297409]: (georgebullpi) REPLACE (georgebullpi)",
+    "timestamp": "2026-12-08T18:01:08.797-0700"
+  },
+  "fields": {
+    "timestamp": [
+      "2026-12-09T01:01:08.797Z"
+    ]
+  },
+  "sort": [
+    1796778068797
+  ]
+}
