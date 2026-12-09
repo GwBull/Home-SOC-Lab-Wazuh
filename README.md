@@ -23,13 +23,13 @@ evasion through log tampering.
 
 ## 📋 Scenario Example 
 
-A public-facing Ubuntu server (10.0.0.134) runs an internal tool and has SSH exposed. It's supposed to be locked down, but a service account, labuser, was left with a weak password during a rushed deployment last quarter. Nobody circled back to fix it
+A public-facing Ubuntu server (10.0.0.134) runs an internal tool and has SSH exposed. It's supposed to be locked down, the account being used, was left with a weak password during a rushed deployment last quarter. Nobody circled back to fix it
 
 ## 🗺️ Attack Flow
 
 ```
 Kali Linux
-10.0.0.200
+10.0.0.101
      │
      │ Brute Force SSH
      ▼
@@ -63,7 +63,7 @@ so attack traffic never touches the physical host or the internet.
 |---------------|----------------------------------|-----------------|
 | 🖥️ Ubuntu Server | Wazuh Manager + Dashboard     | 10.0.0.170 |
 | 💀 Kali Linux    | Attacker (attack simulation)  | 10.0.0.200  |
-| 🎯 Ubuntu        | Target endpoint (auditd + agent) | 10.0.0.134 |
+| 🎯 Ubuntu        | Target endpoint (auditd + agent) | 10.0.0.101 |
 
 ## 🧩 Components
 
