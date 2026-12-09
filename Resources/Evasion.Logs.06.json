@@ -1,0 +1,95 @@
+{
+  "_index": "wazuh-alerts-4.x-2026.12.09",
+  "_id": "l_YTWaIBvLRM-_y0Hl4e",
+  "_score": null,
+  "_source": {
+    "predecoder": {
+      "hostname": "georgebullpi",
+      "program_name": "sudo",
+      "timestamp": "Dec 09 04:32:28"
+    },
+    "input": {
+      "type": "log"
+    },
+    "agent": {
+      "ip": "10.0.0.133",
+      "name": "Rasberypi14gbDashboardDisplay",
+      "id": "002"
+    },
+    "manager": {
+      "name": "georgebullpi2"
+    },
+    "data": {
+      "srcuser": "georgebullpi",
+      "dstuser": "root",
+      "tty": "/dev/pts/0",
+      "pwd": "/home/georgebullpi",
+      "command": "/usr/bin/truncate -s 0 /var/log/auth.log"
+    },
+    "rule": {
+      "mail": false,
+      "level": 3,
+      "pci_dss": [
+        "10.2.5",
+        "10.2.2"
+      ],
+      "hipaa": [
+        "164.312.b"
+      ],
+      "tsc": [
+        "CC6.8",
+        "CC7.2",
+        "CC7.3"
+      ],
+      "description": "Successful sudo to ROOT executed.",
+      "groups": [
+        "syslog",
+        "sudo"
+      ],
+      "nist_800_53": [
+        "AU.14",
+        "AC.7",
+        "AC.6"
+      ],
+      "gdpr": [
+        "IV_32.2"
+      ],
+      "firedtimes": 12,
+      "mitre": {
+        "technique": [
+          "Sudo and Sudo Caching"
+        ],
+        "id": [
+          "T1548.003"
+        ],
+        "tactic": [
+          "Privilege Escalation",
+          "Defense Evasion"
+        ]
+      },
+      "id": "5402",
+      "gpg13": [
+        "7.6",
+        "7.8",
+        "7.13"
+      ]
+    },
+    "location": "journald",
+    "decoder": {
+      "parent": "sudo",
+      "name": "sudo",
+      "ftscomment": "First time user executed the sudo command"
+    },
+    "id": "1796790749.1226082",
+    "full_log": "Dec 09 04:32:28 georgebullpi sudo[311771]: georgebullpi : TTY=/dev/pts/0 ; PWD=/home/georgebullpi ; USER=root ; COMMAND=/usr/bin/truncate -s 0 /var/log/auth.log",
+    "timestamp": "2026-12-08T21:32:29.620-0700"
+  },
+  "fields": {
+    "timestamp": [
+      "2026-12-09T04:32:29.620Z"
+    ]
+  },
+  "sort": [
+    1796790749620
+  ]
+}
