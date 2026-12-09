@@ -73,7 +73,9 @@ so attack traffic never touches the physical host or the internet.
 - **Kali Linux** — attack simulation
 - **MITRE ATT&CK** — detection mapping
 - **VirtualBox** — virtualization
--  **Hydra** — Brute force tool
+- **Hydra** — Brute force tool
+- **NMAP** — Network Discovery Tool
+
 
 
 ## ⚔️ Attack Chain & Detections
