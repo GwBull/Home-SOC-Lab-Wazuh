@@ -1,0 +1,44 @@
+==========================================================
+HOME SOC LAB - Attacker Command Timeline (auditd key=exec)
+Target: 10.0.0.134 (georgebullpi)  |  Session: ses=601
+Source user: georgebullpi (auid=1000)
+==========================================================
+Extracted from /var/log/audit/audit.log - noise removed
+(sed/unix_chkpwd/unattended-upgrade/cron/lesspipe filtered out)
+
+---- PRIVILEGE ESCALATION (T1548.003) ----
+21:22:02  sudo su -                 # escalate to root
+21:22:02  su -                      # root switch
+21:22:02  -bash   (uid=0)           # ROOT SHELL obtained
+
+---- EXECUTION / DISCOVERY (T1059.004 / T1087) ----
+21:24:37  id                        # current user / privileges
+21:24:37  whoami                    # identity
+21:24:37  hostname                  # host name
+21:24:37  uname -a                  # kernel / OS version
+21:24:37  cat /etc/passwd           # enumerate local accounts
+21:24:37  getent passwd             # enumerate accounts (nss)
+
+---- CREDENTIAL ACCESS (T1003) ----
+21:24:37  sudo cat /etc/shadow      # read password hash file
+21:24:37  cat /etc/shadow  (uid=0)  # hashes read as root
+
+---- PRIVILEGE / CONFIG DISCOVERY (T1087 / T1033) ----
+21:24:37  sudo cat /etc/sudoers     # map sudo privileges
+21:24:37  cat /etc/sudoers (uid=0)  # sudoers read as root
+21:24:37  netstat -tulpn            # listening services / ports
+21:24:37  ps aux                    # running processes
+21:24:37  w                         # logged-in users / sessions
+
+---- (analyst action) ----
+21:24:38  sudo ausearch -k exec -ts recent   # evidence collection
+
+==========================================================
+MITRE ATT&CK SUMMARY
+  T1548.003  Abuse Elevation Control: Sudo (su - to root)
+  T1059.004  Command & Scripting Interpreter: Unix Shell
+  T1087      Account Discovery
+  T1003      OS Credential Dumping (/etc/shadow)
+  T1033      System Owner/User Discovery (w, id)
+Telemetry: auditd execve (key=exec) -> Wazuh
+==========================================================
