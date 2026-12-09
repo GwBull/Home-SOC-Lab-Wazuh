@@ -80,7 +80,7 @@ so attack traffic never touches the physical host or the internet.
 
 | # | Technique            | Attacker Action                     | Log Source         | MITRE      |
 |---|----------------------|-------------------------------------|--------------------|------------|
-| 1 | 🔨 SSH brute force   | Repeated failed logins              | /var/log/auth.log  | T1110      |
+| [1](https://github.com/GwBull/Home-SOC-Lab-Wazuh/tree/main/evidence/01_RECON) | 🔨 SSH brute force   | Repeated failed logins              | /var/log/auth.log  | T1110      |
 | 2 | 🔑 Valid account     | Successful SSH login                | /var/log/auth.log  | T1021.004  |
 | 3 | 🐚 Command execution | Suspicious shell commands           | auditd (execve)    | T1059.004  |
 | 4 | 🕵️ Account discovery | `cat /etc/passwd`, `id`, `getent`   | auditd             | T1087      |
