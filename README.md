@@ -47,14 +47,26 @@ so attack traffic never touches the physical host or the internet.
 
 ## ⚔️ Attack Chain & Detections
 
-| # | Technique            | Attacker Action                     | Log Source         | MITRE      |
-|---|----------------------|-------------------------------------|--------------------|------------|
-| 1 | 🔨 SSH brute force   | Repeated failed logins              | /var/log/auth.log  | T1110      |
-| 2 | 🔑 Valid account     | Successful SSH login                | /var/log/auth.log  | T1021.004  |
-| 3 | 🐚 Command execution | Suspicious shell commands           | auditd (execve)    | T1059.004  |
-| 4 | 🕵️ Account discovery | `cat /etc/passwd`, `id`, `getent`   | auditd             | T1087      |
-| 5 | 📌 Persistence       | Malicious cron job / systemd timer  | auditd             | T1053.003  |
-| 6 | 🧹 Defense evasion   | Clearing / tampering with logs      | auditd             | T1070.002  |
+| # | Technique            | Attacker Action                     | Log Source         | MITRE      | Evidence |
+|---|----------------------|-------------------------------------|--------------------|------------|----------|
+| 1 | 🔨 SSH brute force   | Repeated failed logins              | /var/log/auth.log  | T1110      | [View](evidence/02_BRUTE_FORCE/) |
+| 2 | 🔑 Valid account     | Successful SSH login                | /var/log/auth.log  | T1021.004  | [View](evidence/03_INITIAL_ACCESS/) |
+| 3 | 🐚 Command execution | Suspicious shell commands           | auditd (execve)    | T1059.004  | [View](evidence/05_EXECUTION_DISCOVERY/) |
+| 4 | 🕵️ Account discovery | `cat /etc/passwd`, `id`, `getent`   | auditd             | T1087      | [View](evidence/05_EXECUTION_DISCOVERY/) |
+| 5 | 📌 Persistence       | Malicious cron job / systemd timer  | auditd             | T1053.003  | [View](evidence/06_PERSISTENCE/) |
+| 6 | 🧹 Defense evasion   | Clearing / tampering with logs      | auditd             | T1070.002  | [View](evidence/07_DEFENSE_EVASION/) |
+
+## 📂 Evidence
+
+- [00 — Setup](evidence/00_SETUP/)
+- [01 — Recon](evidence/01_RECON/)
+- [02 — Brute Force](evidence/02_BRUTE_FORCE/)
+- [03 — Initial Access](evidence/03_INITIAL_ACCESS/)
+- [04 — Privilege Escalation](evidence/04_PRIVILEGE_ESCALATION/)
+- [05 — Execution / Discovery](evidence/05_EXECUTION_DISCOVERY/)
+- [06 — Persistence](evidence/06_PERSISTENCE/)
+- [07 — Defense Evasion](evidence/07_DEFENSE_EVASION/)
+- [📄 Full evidence index](evidence/INDEX.md)
 
 ## 🔗 Correlation
 
