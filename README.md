@@ -6,6 +6,14 @@ A home-built Security Operations Center (SOC) lab for hands-on detection
 engineering, log analysis, and threat hunting. Built on Wazuh with a Linux
 endpoint, auditd telemetry, and detections mapped to MITRE ATT&CK. 🐧🔍
 
+##  GitHub Directory  
+| Folder          | Explination                            
+|---------------|----------------------------------|
+| Reports |Created Simulated repots to show each step of the process| 
+| Resources  | some resources used for the tools that were used within the lab |
+| Evidence| pictures of the SEIM proving evidence| 
+
+
 ## 📋 Overview
 
 This lab simulates an attack against a monitored Linux endpoint and detects
@@ -44,6 +52,8 @@ so attack traffic never touches the physical host or the internet.
 - **Kali Linux** — attack simulation
 - **MITRE ATT&CK** — detection mapping
 - **VirtualBox** — virtualization
+-  **Hydra** — Brute force tool
+
 
 ## ⚔️ Attack Chain & Detections
 
