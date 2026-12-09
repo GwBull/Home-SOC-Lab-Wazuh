@@ -25,6 +25,9 @@ evasion through log tampering.
 
 A public-facing Ubuntu server (10.0.0.134) runs an internal tool and has SSH exposed. It's supposed to be locked down, but a service account, labuser, was left with a weak password during a rushed deployment last quarter. Nobody circled back to fix it
 
+## 🗺️ Attack Flow
+
+```
 Kali Linux
 10.0.0.200
      │
@@ -33,7 +36,6 @@ Kali Linux
 Linux Ubuntu
 10.0.0.134
      │
-     │ 
      ▼
 Wazuh Agent
      │
@@ -42,6 +44,7 @@ Wazuh Manager
      │
      ▼
 Wazuh Dashboard
+```
 
 ## 📋 Hardware Used 
 | Host          | Hardware                            
