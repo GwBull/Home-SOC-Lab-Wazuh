@@ -29,7 +29,7 @@ A public-facing Ubuntu server (10.0.0.134) runs an internal tool and has SSH exp
 
 ```
 Kali Linux
-10.0.0.200
+10.0.0.101
      │
      │ Brute Force SSH
      ▼
@@ -63,7 +63,7 @@ so attack traffic never touches the physical host or the internet.
 |---------------|----------------------------------|-----------------|
 | 🖥️ Ubuntu Server | Wazuh Manager + Dashboard     | 10.0.0.170 |
 | 💀 Kali Linux    | Attacker (attack simulation)  | 10.0.0.200  |
-| 🎯 Ubuntu        | Target endpoint (auditd + agent) | 10.0.0.134 |
+| 🎯 Ubuntu        | Target endpoint (auditd + agent) | 10.0.0.101 |
 
 ## 🧩 Components
 
