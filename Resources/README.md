@@ -24,9 +24,3 @@ Hydra tries each password in the list against SSH until one succeeds. Weak/reuse
 passwords that appear in a wordlist fall quickly — which is the entire point of the
 brute-force stage and the case for strong credentials + lockout policies.
 
-## ⚠️ Security note
-
-Files marked **SENSITIVE** / `hydra_bruteforce.txt` contain a **real password** that was
-cracked during testing. **Remove these and rotate the affected account's password before
-making the repository public.** Use the redacted version (`hydra_result_REDACTED.txt`) or
-run the attack against a throwaway account so no real credential is ever exposed.
