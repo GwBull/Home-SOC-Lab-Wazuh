@@ -13,6 +13,14 @@ endpoint, auditd telemetry, and detections mapped to MITRE ATT&CK. 🐧🔍
 | [Resources](Resources/) | Some resources used for the tools that were used within the lab |
 | [Evidence](evidence/) | Pictures of the SIEM proving evidence |
 
+## 🧰 Technology Stack & Tools
+
+![Ubuntu](https://img.shields.io/badge/Ubuntu-E95420?style=for-the-badge&logo=ubuntu&logoColor=white)
+![Kali Linux](https://img.shields.io/badge/Kali_Linux-557C94?style=for-the-badge&logo=kalilinux&logoColor=white)
+![Docker](https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white)
+![VirtualBox](https://img.shields.io/badge/VirtualBox-183A61?style=for-the-badge&logo=virtualbox&logoColor=white)
+![Wazuh](https://img.shields.io/badge/Wazuh-00A9E0?style=for-the-badge&logo=wazuh&logoColor=white)
+
 ## 📋 Overview
 
 This lab simulates an attack against a monitored Linux endpoint and detects
