@@ -1,0 +1,136 @@
+<rule id="100300" level="10">
+<!-- Here 'id' is an ATTRIBUTE on <rule> = the rule's unique NUMBER (100300).
+     'level' is the severity (10 = high). Wazuh reads these as settings
+     for the rule itself because they sit inside the <rule> opening tag. -->
+
+  <mitre>
+  <!-- A predefined Wazuh tag. The engine recognizes the word "mitre"
+       as "this section maps the rule to MITRE ATT&CK." -->
+
+    <id>T1003</id>
+    <!-- Here 'id' is a CHILD ELEMENT inside <mitre> = a TECHNIQUE code,
+         not a rule number. Same letters as the rule's id above, but its
+         POSITION (inside <mitre>) tells Wazuh it means a technique.
+         Wazuh looks T1003 up in its built-in ATT&CK database and fills in
+         the name automatically: "OS Credential Dumping". -->
+
+  </mitre>
+  <!-- Closes the mitre section. -->
+
+</rule>
+<!-- Closes the rule. -->
+
+
+========================================================
+ HOW XML WORKS - COMPLETE NOTES (for Wazuh rules)
+========================================================
+
+--------------------------------------------------------
+1. THE CORE IDEA
+--------------------------------------------------------
+XML stores data in "elements" = labeled boxes.
+You open a box, put something inside, and close the box.
+
+    <description>text goes here</description>
+
+- <description>  = opening tag (the label)
+- text goes here = the content
+- </description> = closing tag (the slash "/" means CLOSE)
+
+That open-content-close pattern is the atom of XML.
+Learn this one thing and you understand 70% of it.
+
+--------------------------------------------------------
+2. NESTING (boxes inside boxes)
+--------------------------------------------------------
+An element can hold other elements. This creates structure.
+
+    <mitre>              <- parent
+        <id>T1003</id>   <- child
+    </mitre>
+
+- <mitre> is the parent
+- <id> is its child
+RULE: close children BEFORE parents (inside-out).
+No overlapping tags.
+Indentation is just for human readability - the computer
+only cares about the tags, not the spaces.
+
+--------------------------------------------------------
+3. ATTRIBUTES (settings on the label itself)
+--------------------------------------------------------
+Sometimes info goes INSIDE the opening tag instead of
+between the tags. That is an attribute: name="value".
+
+    <rule id="100300" level="10">
+
+- id and level are attributes of <rule>
+- Values MUST be in quotes
+This is how a rule carries its number and severity.
+
+--------------------------------------------------------
+4. TWO PLACES DATA CAN LIVE
+--------------------------------------------------------
+- BETWEEN tags = the content     -> <id>T1003</id>
+- AS attributes = the settings   -> id="100300"
+
+Some tags use BOTH at once:
+
+    <field name="audit.exe">/usr/bin/cat</field>
+
+- attribute (name="audit.exe") = WHICH field to check
+- content (/usr/bin/cat)       = WHAT value to match
+
+--------------------------------------------------------
+5. COMMENTS (notes the machine ignores)
+--------------------------------------------------------
+Open with  <!--  and close with  -->
+(NOT // like Java.)
+
+    <!-- this is a comment -->
+
+GOTCHAS:
+- Never put two dashes in a row (--) inside a comment.
+- Never put the closing --> inside a comment; it ends early.
+- Comments go BETWEEN elements, never inside a tag's < >.
+- Can be one line or span multiple lines.
+
+--------------------------------------------------------
+6. THE 4 RULES YOU CAN'T BREAK (or the file won't load)
+--------------------------------------------------------
+1. Every open tag must close.        <a> needs </a>
+2. No overlapping. Close inside-out.  <a><b></b></a>  good
+                                      <a><b></a></b>  broken
+3. Attribute values need quotes.      level="8"  not level=8
+4. It is case-sensitive.              <Rule> is NOT <rule>
+
+--------------------------------------------------------
+7. HOW WAZUH KNOWS WHAT YOUR TAGS MEAN
+--------------------------------------------------------
+- Wazuh has a FIXED built-in vocabulary of tag names
+  (rule, description, match, field, mitre, id, etc.).
+  It recognizes <mitre> because its developers defined it.
+  You CANNOT invent your own tag names - only predefined
+  ones mean anything. Misspell or wrong-case = ignored/error.
+
+- CONTEXT decides meaning. The same word can mean two things
+  depending on WHERE it sits:
+
+    <rule id="100300" level="10">   id here = rule NUMBER
+      <mitre>
+        <id>T1003</id>              id here = TECHNIQUE code
+      </mitre>
+    </rule>
+
+  Wazuh tells them apart by position:
+  - id as an ATTRIBUTE on <rule>  = the rule's number
+  - id as a CHILD of <mitre>      = a MITRE technique
+
+- Wazuh ships with a built-in MITRE ATT&CK database.
+  When you write <id>T1003</id>, it looks T1003 up and
+  auto-fills the name "OS Credential Dumping" in the alert.
+  A fake code like T9999 matches nothing = warning.
+
+--------------------------------------------------------
+8. ANATOMY OF A REAL (WORKING) RULE
+--------------------------------------------------------
