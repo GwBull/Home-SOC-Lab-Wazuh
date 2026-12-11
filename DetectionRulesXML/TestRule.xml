@@ -1,31 +1,40 @@
 
 
+
 <group name="WazuhSocLab">
-<!-- Opens a container for your rules. The name label gets attached to
-     every rule inside, so you can filter for your own rules later. -->
+<!-- Container for your custom rules. The name label is attached to every
+     rule inside so you can filter for your own rules in the dashboard. -->
 
-    <rule id="100300" level="10">
-    <!-- Opens one rule. id=100300 is its unique number (100000+ = custom
-         range). level=10 is the severity (high). These two make it load. -->
+    <rule id="100300" level="12">
+    <!-- Opens the rule. id=100300 (custom range). level=12 = critical,
+         because reading /etc/shadow is almost always malicious. -->
 
-        <description>Rule1</description>
-        <!-- The text the analyst sees when it fires. "Rule1" is a
-             placeholder - should say what happened, e.g. "/etc/shadow read". -->
+        <if_group>audit</if_group>
+        <!-- CONDITION 1: only check this rule for events that came from
+             auditd. A filter - skips everything auditd didn't produce. -->
+
+        <field name="audit.execve.a1">/etc/shadow</field>
+        <!-- CONDITION 2 (the trigger): fire only when a command's first
+             argument (audit.execve.a1) equals /etc/shadow. In the audit log
+             that's the line  a0="cat" a1="/etc/shadow"  = reading the file
+             that holds password hashes. THIS is what makes the rule detect. -->
+
+        <description>Credential dumping: /etc/shadow accessed</description>
+        <!-- The text the analyst sees when it fires. Clear and specific. -->
 
         <mitre>
-        <!-- Opens the MITRE ATT&CK mapping section. -->
+        <!-- Opens the MITRE ATT&CK mapping. -->
 
-            <id>T1003</id>
-            <!-- The technique code. T1003 = OS Credential Dumping. Wazuh
-                 looks it up in its built-in database and fills in the name. -->
+            <id>T1003.008</id>
+            <!-- Technique code. T1003.008 = OS Credential Dumping:
+                 /etc/passwd and /etc/shadow. Wazuh fills in the name. -->
 
         </mitre>
         <!-- Closes the mitre section. -->
 
     </rule>
-    <!-- Closes the rule. NOTE: this rule has NO condition yet
-         (no match/field/if_group), so it describes a technique but will
-         never actually fire. Add a condition to make it detect something. -->
+    <!-- Closes the rule. Both conditions must pass for it to fire:
+         event is from auditd AND first argument is /etc/shadow. -->
 
 </group>
-<!-- Closes the group. Closing order is inside-out: id, mitre, rule, group. -->
+<!-- Closes the group. -->
