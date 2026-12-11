@@ -12,7 +12,7 @@ endpoint, auditd telemetry, and detections mapped to MITRE ATT&CK. 🐧🔍
 | [Reports](Reports/) | Created simulated reports to show each step of the process |
 | [Resources](Resources/) | Some resources used for the tools that were used within the lab |
 | [Evidence](evidence/) | Pictures of the SIEM proving evidence |
-| [Detection Rules XML](Rules/) | Custom Wazuh detection rules (XML) I wrote to close detection gaps, mapped to MITRE ATT&CK |
+| [Detection Rules XML](DetectionRulesXML/) | Custom Wazuh detection rules (XML) I wrote to close detection gaps, mapped to MITRE ATT&CK |
 
 ## 🧰 Technology Stack & Tools
 
