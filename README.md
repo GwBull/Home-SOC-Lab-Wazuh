@@ -19,6 +19,7 @@ endpoint, auditd telemetry, and detections mapped to MITRE ATT&CK. 🐧🔍
 ![Kali Linux](https://img.shields.io/badge/Kali_Linux-557C94?style=for-the-badge&logo=kalilinux&logoColor=white)
 ![VirtualBox](https://img.shields.io/badge/VirtualBox-183A61?style=for-the-badge&logo=virtualbox&logoColor=white)
 ![Wazuh](https://img.shields.io/badge/Wazuh-00A9E0?style=for-the-badge&logo=wazuh&logoColor=white)
+![XML](https://img.shields.io/badge/Xml-FF0000?style=for-the-badge&logo=Xml)
 
 ## 📋 Overview
 
