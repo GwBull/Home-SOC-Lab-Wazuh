@@ -24,3 +24,49 @@
 </rule>
 <!--- closes the rule section -->
 <!-- Closes the rule. Note the closing order: id → mitre → rule, inside-out. -->
+
+<!-- =================================================================
+     HOW XML WORKS - QUICK REFERENCE (read this when you forget)
+     =================================================================
+
+     THE CORE IDEA:
+       XML stores data in "elements" = labeled boxes. You open a box,
+       put something in, close the box:
+            <description>text goes here</description>
+       Open tag <description>, content, close tag </description>.
+       The slash (/) means "close."
+
+     NESTING (boxes inside boxes):
+       Elements can hold other elements. This builds structure:
+            <mitre>           <- parent
+              <id>T1003</id>  <- child
+            </mitre>
+       Rule: close children BEFORE parents (inside-out). No overlapping.
+
+     ATTRIBUTES (settings on the label itself):
+       Extra info lives inside the opening tag as name="value":
+            <rule id="100300" level="10">
+       Values MUST be in quotes. This is how a rule carries its id/level.
+
+     TWO PLACES DATA CAN LIVE:
+       - Between tags  -> the content:   <id>T1003</id>
+       - As attributes -> the settings:  id="100300"
+       Some tags use BOTH:
+            <field name="audit.exe">/usr/bin/cat</field>
+            (attribute = which field, content = what value)
+
+     COMMENTS (notes the machine ignores):
+       Open with <!-- , close with -->  (NOT // like Java).
+       Never put a double-dash (--) inside a comment.
+       They go between elements, never inside a tag's < >.
+
+     THE 4 RULES YOU CAN'T BREAK (or the file won't load):
+       1. Every open tag must close.         <a> needs </a>
+       2. No overlapping. Close inside-out.  <a><b></b></a>  good
+       3. Attribute values need quotes.      level="8"  not level=8
+       4. It's case-sensitive.               <Rule> != <rule>
+
+     THAT'S THE WHOLE LANGUAGE. XML is just: labeled boxes, nested,
+     some with attributes, following 4 rules. The hard part of a Wazuh
+     rule is never the XML - it's deciding WHAT to match on.
+     ================================================================= -->
