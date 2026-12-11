@@ -1,0 +1,31 @@
+
+
+<group name="WazuhSocLab">
+<!-- Opens a container for your rules. The name label gets attached to
+     every rule inside, so you can filter for your own rules later. -->
+
+    <rule id="100300" level="10">
+    <!-- Opens one rule. id=100300 is its unique number (100000+ = custom
+         range). level=10 is the severity (high). These two make it load. -->
+
+        <description>Rule1</description>
+        <!-- The text the analyst sees when it fires. "Rule1" is a
+             placeholder - should say what happened, e.g. "/etc/shadow read". -->
+
+        <mitre>
+        <!-- Opens the MITRE ATT&CK mapping section. -->
+
+            <id>T1003</id>
+            <!-- The technique code. T1003 = OS Credential Dumping. Wazuh
+                 looks it up in its built-in database and fills in the name. -->
+
+        </mitre>
+        <!-- Closes the mitre section. -->
+
+    </rule>
+    <!-- Closes the rule. NOTE: this rule has NO condition yet
+         (no match/field/if_group), so it describes a technique but will
+         never actually fire. Add a condition to make it detect something. -->
+
+</group>
+<!-- Closes the group. Closing order is inside-out: id, mitre, rule, group. -->
