@@ -7,13 +7,20 @@
 
 <rule>
     <!---Rule opens a detection rules incomplete the way it is writeen -->
-    <!--- for example its missing an id and a level  -->
+    <!--- for example its missing an id and a level <rule id="100300" level="10">  -->
     <description>Rule1</description>
-
+    <!--- the text the analyst would see when the rules is triggered Rule1 is to vauge describe it -->
+    <!-- it should say what happend this will apper when rule is triggered -->
     <mitre>
+    <!--- MITRE ATT&CK ID this open a place to put the ID -->
+    <!--- Example: T1003 if this is detected -->
 
         <id>T1003</id>
+        <!-- The MITRE technique ID itself (T1003 = OS Credential Dumping) -->
 
     </mitre>
+    <!--- closes the mitre section -->
 
 </rule>
+<!--- closes the rule section -->
+<!-- Closes the rule. Note the closing order: id → mitre → rule, inside-out. -->
