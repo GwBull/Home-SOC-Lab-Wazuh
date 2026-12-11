@@ -1,0 +1,19 @@
+
+<!-- this is a comment -->
+
+<!--  WAZUH CUSTOM RULES - TEMPLATE & REFERENCE                    -->
+<!--  Author: George Bull                                          -->
+<!--  Location on manager: /var/ossec/etc/rules/local_rules.xml    -->
+
+<rule>
+    <!---Rule opens a detection rules incomplete the way it is writeen -->
+    <!--- for example its missing an id and a level  -->
+    <description>Rule1</description>
+
+    <mitre>
+
+        <id>T1003</id>
+
+    </mitre>
+
+</rule>
